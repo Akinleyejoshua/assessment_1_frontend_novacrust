@@ -17,8 +17,28 @@ export const CryptoToCash = () => {
 
     })
 
+    const [defaultDataYouPay, setDefaultDataYouPay] = useState({
+        label: "ETH",
+        value: "ETH",
+        icon: null,
+        iconPath: "./ETH.png"
+    })
 
-    const selectedOption = (option: any) => {
+    const [defaultDataYouReceive, setDefaultDataYouReceive] = useState({
+        label: "NGN",
+        value: "NGN",
+        icon: null,
+        iconPath: "./NGN.png"
+    })
+
+
+    const selectedOptionYouPay = (option: any) => {
+        setDefaultDataYouPay(option)
+        // console.log(option)
+    }
+
+    const selectedOptionYouReceive = (option: any) => {
+        setDefaultDataYouReceive(option)
         console.log(option)
     }
 
@@ -59,21 +79,11 @@ export const CryptoToCash = () => {
                                 icon: <FaBitcoin />
                             }
                         ]
-                        } selectedOption={selectedOption} defaultOption={{
-                            label: "ETH",
-                            value: "ETH",
-                            icon: null,
-                            iconPath: "./ETH.png"
-                        }} />
+                        } selectedOption={selectedOptionYouPay} defaultOption={defaultDataYouPay} />
 
                         <Space value="1rem" />
 
-                        <FormDropdown title="You receive" value="1.00" dropdownOptions={[]} selectedOption={selectedOption} defaultOption={{
-                            label: "NGN",
-                            value: "NGN",
-                            icon: null,
-                            iconPath: "./NGN.png"
-                        }} />
+                        <FormDropdown title="You receive" value="1.00" dropdownOptions={[]} selectedOption={selectedOptionYouReceive} defaultOption={defaultDataYouReceive} />
 
                     </section>
 
@@ -262,7 +272,7 @@ export const CryptoToCash = () => {
 
                 <Space value="1em" />
 
-                <div onClick={() => nextScreen(1)} style={{textAlign: "center", color: "#013941", cursor: "pointer"}}>go back to home</div>
+                <div onClick={() => nextScreen(1)} style={{ textAlign: "center", color: "#013941", cursor: "pointer" }}>go back to home</div>
 
             </div>
 
